@@ -205,16 +205,61 @@ nav.top .in{gap:24px} nav.top ul{margin-left:auto}
   .slogan{letter-spacing:1px;gap:10px;font-size:12px;white-space:nowrap}
   .slogan::before,.slogan::after{width:14px}
 }
+
+/* ===== atelier. oddmorrow 공통 상단·하단 메뉴 (브랜드 홈·앱 페이지 동일) ===== */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,14,16,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(42,42,52,.5);padding-top:env(safe-area-inset-top,0px)}
+nav.top .in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;gap:24px;
+  padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.mk{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;letter-spacing:1px;white-space:nowrap;line-height:1}
+.mk a{color:inherit;text-decoration:none}
+.mk .om b{font-weight:400;color:var(--om-text)} .mk .om span{font-weight:300;color:var(--om-text-muted)}
+.mk .om.sub b{color:var(--om-text-muted)}
+.mk .om:hover b,.mk .om:hover span{color:var(--om-text)}
+.mk .sl{color:var(--om-text-dim);font-weight:300}
+.mk .app{display:flex;align-items:center;gap:8px;color:var(--om-text);font-weight:400}
+.mk .app svg{width:15px;height:18px;flex:none}
+nav.top ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px;letter-spacing:.5px}
+nav.top ul a{color:var(--om-text-muted);text-decoration:none;display:inline-block;padding:12px 0;transition:color .3s}
+nav.top ul a:hover{color:var(--om-text)}
+.lang{display:flex;border:1px solid var(--om-border);border-radius:100px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:6px 12px;color:var(--om-text-dim);transition:color .3s}
+.lang button:hover{color:var(--om-text)}
+.lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+.lang button:focus-visible{outline:1px solid var(--om-accent);outline-offset:-2px}
+footer.ft{border-top:1px solid var(--om-border);padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+footer.ft .in{max-width:1120px;margin:0 auto;padding-top:40px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+footer.ft .fr{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+footer.ft .nm{font-family:var(--serif);font-size:15px;color:var(--om-text-muted);letter-spacing:1px}
+footer.ft .tg{font-size:11px;color:var(--om-text-dim);margin-top:4px}
+footer.ft .ln{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--om-text-dim)}
+footer.ft .ln a{color:inherit;text-decoration:none}
+footer.ft .ln a:hover{color:var(--om-text-muted)}
+footer.ft .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin:40px 0 0}
+nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-accent);outline-offset:4px}
+@media (max-width:720px){nav.top ul{gap:16px}}
+@media (max-width:480px){
+  nav.top .in,footer.ft{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  nav.top .in{gap:16px}
+  nav.top ul li:nth-child(2){display:none}
+  .mk .om.sub,.mk .sl{display:none}
+}
+@media (max-width:400px){
+  nav.top .in{gap:12px}
+  nav.top ul{gap:14px}
+  .mk{font-size:16px;letter-spacing:.5px}
+  .lang button{padding:5px 9px}
+}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="Main">
-  <div class="in gutter">
-    <a class="brand" href="#top"><b>atelier.</b> <span>o.m.</span></a>
+  <div class="in">
+    <div class="mk"><a class="om" href="#top"><b>atelier.</b> <span>o.m.</span></a></div>
     <ul>
-      <li><a href="#apps">apps</a></li>
-      <li><a href="#philosophy">philosophy</a></li>
-      <li><a href="#contact">contact</a></li>
+      <li><a href="#apps"><span data-l="en">apps</span><span data-l="ko">앱</span></a></li>
+      <li><a href="#philosophy"><span data-l="en">philosophy</span><span data-l="ko">철학</span></a></li>
+      <li><a href="#contact"><span data-l="en">contact</span><span data-l="ko">연락처</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="ko">한국어</button></div>
   </div>
@@ -353,17 +398,17 @@ nav.top .in{gap:24px} nav.top ul{margin-left:auto}
   </section>
 </main>
 
-<footer class="gutter">
+<footer class="ft">
   <div class="in">
-    <div class="row">
-      <div><div class="nm">atelier<span class="dot">.</span> oddmorrow</div><div class="tag"><span data-l="en">an atelier turning everyday records into quiet landscapes</span><span data-l="ko">일상의 기록을 조용한 풍경으로 만드는 공방</span></div></div>
-      <div class="links">
-        <a href="mailto:atelieroddmorrow@gmail.com">email</a>
-        <a href="#privacy">support</a>
-        <a href="#privacy">privacy</a>
+    <div class="fr">
+      <div><div class="nm">atelier<span class="dot">.</span> oddmorrow</div><div class="tg"><span data-l="en">an atelier turning everyday records into quiet landscapes</span><span data-l="ko">일상의 기록을 조용한 풍경으로 만드는 공방</span></div></div>
+      <div class="ln">
+        <a href="#privacy"><span data-l="en">support</span><span data-l="ko">지원</span></a>
+        <a href="#privacy"><span data-l="en">privacy</span><span data-l="ko">개인정보</span></a>
+        <a href="mailto:atelieroddmorrow@gmail.com"><span data-l="en">contact</span><span data-l="ko">문의</span></a>
       </div>
     </div>
-    <p class="copy">© 2026 atelier. oddmorrow. all rights reserved.</p>
+    <p class="cp">© 2026 atelier. oddmorrow. all rights reserved.</p>
   </div>
 </footer>
 
