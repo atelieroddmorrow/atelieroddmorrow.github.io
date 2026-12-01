@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier Oddmorrow</title>
+<meta name="description" content="atelier. oddmorrow — where records become landscapes. tagtale., penny stroll, pagemoor.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&display=swap">
+<meta property="og:title" content="atelier. oddmorrow">
+<meta property="og:description" content="where records become landscapes — tagtale., penny stroll, pagemoor.">
+<meta property="og:url" content="https://atelieroddmorrow.github.io/">
+<style>
+/* VOICE  조용하고 가볍게. 소리치지 않는 공방.
+   IDEA   밤의 공방 진열대: 세 개의 작은 기록 도구가 놓여 있다.
+   PICTURE 각 앱의 폰 목업 안에서 기록이 풍경(문장·해안길·책장)이 된다.
+   COLOUR 거의 검정 바탕, 따뜻한 화이트 글자, 웜 골드 마침표, 앱마다 한 색.
+   TYPE   Cormorant Garamond(이름·제목) + Noto Sans KR 300(본문). */
+:root{
+  --om-bg:#0e0e10; --om-bg-soft:#141418; --om-card:#1a1a20; --om-card-hover:#22222a; --om-border:#2a2a34;
+  --om-text:#e8e6e3; --om-text-muted:#8a8890; --om-text-dim:#5a5862;
+  --om-accent:#c4a882; --om-tagtail:#a8b4a0; --om-penny:#b0a4c0; --om-pagemoor:#c4a882;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--om-bg);color:var(--om-text);font:300 16px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;word-break:keep-all;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--om-bg);z-index:60}
+a{color:inherit;text-decoration:none}
+.dot{color:var(--om-accent)}
+.gutter{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+
+/* nav */
+nav.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:rgba(14,14,16,.8);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(42,42,52,.5)}
+nav.top .in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--serif);font-size:18px;letter-spacing:1px;white-space:nowrap}
+.brand b{font-weight:400;color:var(--om-text)} .brand span{font-weight:300;color:var(--om-text-muted)}
+nav.top ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.5px}
+nav.top ul a{color:var(--om-text-muted);transition:color .3s;display:inline-block;padding:12px 0}
+nav.top ul a:hover,nav.top ul a:focus-visible{color:var(--om-text)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding-top:96px;padding-bottom:96px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:600px;height:600px;max-width:140vw;max-height:140vw;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(196,168,130,.06) 0%,rgba(196,168,130,0) 70%);pointer-events:none}
+.pin{width:6px;height:6px;border-radius:50%;background:var(--om-accent);opacity:.6;margin-bottom:32px}
+.pin.fade-in.visible{opacity:.6}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,6vw,72px);letter-spacing:3px;line-height:1.1;margin:0 0 24px}
+.slogan{display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:2px;color:var(--om-text-dim);margin:0 0 32px}
+.slogan::before,.slogan::after{content:"";width:24px;height:1px;background:var(--om-text-dim)}
+.lede{font-size:16px;color:var(--om-text-muted);line-height:1.8;max-width:480px;margin:0 0 40px}
+.names{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;font-family:var(--serif);font-size:13px;letter-spacing:1px}
+.names i{width:3px;height:3px;border-radius:50%;background:var(--om-text-dim);display:block}
+.scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:11px;letter-spacing:2px;color:var(--om-text-dim);animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.4}50%{transform:translate(-50%,8px);opacity:.8}}
+
+/* shared */
+section{padding-top:120px;padding-bottom:120px}
+.lab{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--om-accent);margin:0 0 16px;font-weight:400}
+
+/* philosophy */
+.philo .in{max-width:800px;margin:0 auto;text-align:center}
+.philo blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,40px);margin:0 0 32px;letter-spacing:1px}
+.philo p.body{font-size:15px;color:var(--om-text-muted);line-height:2;max-width:520px;margin:0 auto 72px}
+.keys{display:flex;justify-content:center;flex-wrap:wrap;gap:48px}
+.key{max-width:200px;text-align:center}
+.key .sym{font-size:28px;line-height:1;color:var(--om-accent);margin-bottom:16px;font-family:var(--serif)}
+.key h3{font-size:13px;font-weight:400;letter-spacing:1px;margin:0 0 8px}
+.key p{font-size:12px;color:var(--om-text-dim);margin:0;line-height:1.8}
+
+/* apps */
+.apps .in{max-width:1100px;margin:0 auto}
+.apps h2{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3.5vw,36px);letter-spacing:1px;margin:0 0 56px}
+.card{--c:var(--om-accent);position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px 56px;background:var(--om-card);
+  border:1px solid var(--om-border);border-radius:16px;padding:40px;margin-bottom:32px;overflow:hidden;
+  transition:background .4s ease,border-color .4s ease,transform .4s ease,opacity .8s ease}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;opacity:0;transition:opacity .4s ease;
+  background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.card:hover{background:var(--om-card-hover);border-color:color-mix(in srgb,var(--c) 30%,transparent)}
+.card.visible:hover{transform:translateY(-4px)}
+.card:hover::before{opacity:1}
+.card.rev{flex-direction:row-reverse}
+.card.t{--c:var(--om-tagtail)} .card.p{--c:var(--om-penny)} .card.m{--c:var(--om-pagemoor)}
+.phone{flex:0 0 220px;width:220px;height:440px;margin:0 auto;border-radius:32px;background:var(--om-bg-soft);position:relative;
+  border:2px solid color-mix(in srgb,var(--c) 20%,transparent);padding:36px 16px 12px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.phone::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:24px;background:#000;border-radius:0 0 14px 14px}
+.txt{flex:1 1 320px}
+.txt h3{font-family:var(--serif);font-weight:400;font-size:32px;color:var(--c);margin:0;letter-spacing:1px;line-height:1.2}
+.txt .one{font-size:12px;color:var(--om-text-dim);letter-spacing:1px;margin:4px 0 24px}
+.txt p.d{font-size:15px;color:var(--om-text-muted);line-height:1.9;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-size:12px;color:var(--om-text-muted);border:1px solid var(--om-border);border-radius:100px;padding:4px 12px}
+.s11{font-size:11px;color:var(--om-text-dim);letter-spacing:.5px}
+.inbox{background:var(--om-card);border:1px solid var(--om-border);border-radius:14px;padding:12px}
+
+/* tagtail mock */
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:11px;border-radius:100px;padding:3px 10px;color:var(--om-tagtail);background:rgba(168,180,160,.15)}
+.sent{font-size:13px;line-height:1.9;color:var(--om-text)}
+.sent em{font-style:normal;color:var(--om-tagtail)}
+.streak{margin-top:auto;display:flex;align-items:center;gap:6px}
+.streak i{width:8px;height:8px;border-radius:50%;background:var(--om-tagtail);display:block}
+
+/* penny mock */
+.amt{font-size:20px;font-weight:300;color:var(--om-penny);letter-spacing:.5px;line-height:1.2}
+.coast svg{display:block;width:100%;height:80px}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.bar .row{display:flex;justify-content:space-between;font-size:11px;color:var(--om-text-muted);margin-bottom:6px}
+.bar .tr{height:4px;border-radius:2px;background:rgba(176,164,192,.1);overflow:hidden}
+.bar .tr b{display:block;height:100%;border-radius:2px;background:var(--om-penny)}
+
+/* pagemoor mock */
+.shelf{display:flex;align-items:flex-end;gap:5px;height:118px;padding:0 4px;border-bottom:1px solid var(--om-border)}
+.shelf i{display:block;border-radius:2px 2px 0 0;background:var(--om-pagemoor);transform-origin:bottom;transition:transform .3s ease}
+.shelf i:hover{transform:scaleY(1.06)}
+.now .t{font-size:11px;color:var(--om-pagemoor);margin-bottom:2px}
+.now .b{font-size:13px;color:var(--om-text);margin-bottom:10px}
+.now .tr{height:3px;border-radius:2px;background:rgba(196,168,130,.12)}
+.now .tr b{display:block;width:40%;height:100%;border-radius:2px;background:var(--om-pagemoor)}
+.now .pg{font-size:10px;color:var(--om-text-dim);margin-top:6px;text-align:right}
+.hl{border-left:2px solid var(--om-pagemoor);padding:2px 0 2px 12px}
+.hl q{display:block;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.5;color:var(--om-text);quotes:none}
+.hl span{font-size:10px;color:var(--om-text-dim)}
+
+/* cta */
+.cta{text-align:center;padding-bottom:140px}
+.cta .rule{width:40px;height:1px;background:var(--om-text-dim);margin:0 auto 48px}
+.cta h2{font-family:var(--serif);font-weight:300;font-size:clamp(20px,3vw,28px);letter-spacing:1px;margin:0 0 12px}
+.cta p{font-size:14px;color:var(--om-text-dim);margin:0 0 40px}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:100px;padding:14px 32px;font:400 14px/1 var(--sans);
+  letter-spacing:.5px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;cursor:pointer}
+.btn.fill{background:var(--om-accent);color:var(--om-bg);border:1px solid var(--om-accent)}
+.btn.fill:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,168,130,.2)}
+.btn.ghost{background:transparent;color:var(--om-text-muted);border:1px solid var(--om-border)}
+.btn.ghost:hover{color:var(--om-text);border-color:var(--om-text-dim)}
+.btn:focus-visible,nav a:focus-visible,footer a:focus-visible{outline:1px solid var(--om-accent);outline-offset:4px}
+.cta .mailline{margin:40px 0 0;font-size:12px;color:var(--om-text-dim);letter-spacing:.5px}
+.mailline code{font:inherit;color:var(--om-text-muted);user-select:all}
+
+/* footer */
+footer{border-top:1px solid var(--om-border)}
+footer .in{max-width:1100px;margin:0 auto;padding-top:40px;padding-bottom:32px}
+footer .row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+footer .nm{font-family:var(--serif);font-size:15px;color:var(--om-text-muted);letter-spacing:1px}
+footer .tag{font-size:11px;color:var(--om-text-dim);margin-top:4px}
+footer .links{display:flex;gap:20px;font-size:12px;color:var(--om-text-dim)}
+footer .links a:hover{color:var(--om-text-muted)}
+footer .copy{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin-top:40px}
+
+/* language */
+[data-l]{display:none}
+html[lang="en"] [data-l="en"],html[lang="ko"] [data-l="ko"]{display:revert}
+html[lang="en"] div.pills[data-l="en"],html[lang="ko"] div.pills[data-l="ko"]{display:flex}
+.lang{display:flex;border:1px solid var(--om-border);border-radius:100px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:6px 12px;color:var(--om-text-dim);transition:color .3s}
+.lang button:hover{color:var(--om-text)}
+.lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+.lang button:focus-visible{outline:1px solid var(--om-accent);outline-offset:-2px}
+nav.top .in{gap:24px} nav.top ul{margin-left:auto}
+
+/* privacy */
+.priv{padding-top:0;padding-bottom:96px}
+.priv .in{max-width:1100px;margin:0 auto;border-top:1px solid var(--om-border);padding-top:48px}
+.priv .pd{font-size:13px;color:var(--om-text-muted);margin:0 0 20px}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;font-size:13px}
+.plist .an{font-family:var(--serif);font-size:17px;min-width:120px;letter-spacing:.5px}
+.plist a{color:var(--om-text-muted);border-bottom:1px solid var(--om-border);padding-bottom:1px;margin-right:16px}
+.plist a:hover{color:var(--om-text)}
+.plist .soon{color:var(--om-text-dim)}
+
+/* motion */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.fade-in.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.25s}.d3{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .fade-in{opacity:1;transform:none;transition:none}
+  .scroll{animation:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:720px){
+  .card,.card.rev{flex-direction:column;padding:32px 24px;gap:32px}
+  .txt{flex:1 1 auto;width:100%}
+  .phone{flex:none}
+  .keys{gap:32px}
+  nav.top ul{gap:16px}
+}
+@media (max-width:420px){
+  .gutter{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  nav.top ul li:nth-child(2){display:none}
+  .philo p.body br.opt{display:none}
+  .slogan{letter-spacing:1px;gap:10px;font-size:12px;white-space:nowrap}
+  .slogan::before,.slogan::after{width:14px}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="in gutter">
+    <a class="brand" href="#top"><b>atelier.</b> <span>o.m.</span></a>
+    <ul>
+      <li><a href="#apps">apps</a></li>
+      <li><a href="#philosophy">philosophy</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="ko">한국어</button></div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero gutter">
+    <div class="pin fade-in" aria-hidden="true"></div>
+    <h1 class="fade-in">atelier<span class="dot">.</span> oddmorrow</h1>
+    <p class="slogan fade-in"><span data-l="en">where records become landscapes</span><span data-l="ko">기록이 풍경이 되는 곳</span></p>
+    <p class="lede fade-in"><span data-l="en">Record lightly, and it becomes your day —<br>your spending, your reading.</span><span data-l="ko">가볍게 기록하면, 그게 하루가 되고<br>소비가 되고, 독서가 됩니다.</span></p>
+    <div class="names fade-in">
+      <span style="color:var(--om-tagtail)">tagtale.</span><i aria-hidden="true"></i>
+      <span style="color:var(--om-penny)">penny stroll</span><i aria-hidden="true"></i>
+      <span style="color:var(--om-pagemoor)">pagemoor</span>
+    </div>
+    <a class="scroll" href="#philosophy">
+      scroll
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <section class="philo gutter" id="philosophy">
+    <div class="in">
+      <p class="lab fade-in">philosophy</p>
+      <blockquote class="fade-in"><span data-l="en">“that’s enough<span class="dot">.</span>”</span><span data-l="ko">“그 정도면 충분해<span class="dot">.</span>”</span></blockquote>
+      <p class="body fade-in"><span data-l="en">It doesn’t have to be perfect.<br>It doesn’t have to be every day.<br>Record lightly, and that alone<br class="opt"> leaves your day somewhere.</span><span data-l="ko">완벽하지 않아도 됩니다.<br>꾸준하지 않아도 괜찮습니다.<br>가볍게 기록하면, 그것만으로<br class="opt"> 당신의 하루는 어딘가에 남습니다.</span></p>
+      <div class="keys">
+        <div class="key fade-in d1"><div class="sym" aria-hidden="true">✦</div><h3><span data-l="en">lightly</span><span data-l="ko">가볍게</span></h3><p><span data-l="en">Just a few taps, so recording never feels like a chore.</span><span data-l="ko">기록이 부담이 되지 않도록, 최소한의 동작으로.</span></p></div>
+        <div class="key fade-in d2"><div class="sym" aria-hidden="true">◯</div><h3><span data-l="en">with feeling</span><span data-l="ko">감각적으로</span></h3><p><span data-l="en">Numbers and words that turn into scenery.</span><span data-l="ko">숫자와 텍스트가 풍경이 되는 경험을.</span></p></div>
+        <div class="key fade-in d3"><div class="sym" aria-hidden="true">◇</div><h3><span data-l="en">quietly</span><span data-l="ko">조용히</span></h3><p><span data-l="en">The app never shouts. It’s simply there.</span><span data-l="ko">앱이 소리치지 않습니다. 여기 있을 뿐.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="apps gutter" id="apps">
+    <div class="in">
+      <p class="lab fade-in">apps</p>
+      <h2 class="fade-in"><span data-l="en">made in the atelier</span><span data-l="ko">공방에서 만든 것들</span></h2>
+
+      <article class="card t fade-in">
+        <div class="phone" role="img" data-aria-en="tagtale. preview: pick three tags and today’s sentence is written" data-aria-ko="tagtale. 화면 예시: 태그 세 개를 고르면 오늘의 문장이 완성된다">
+          <div class="s11"><span data-l="en">Sunday, November 30</span><span data-l="ko">11월 30일 일요일</span></div>
+          <div class="pills" data-l="en"><span>#cafe</span><span>#rainyday</span><span>#halfreadbook</span></div><div class="pills" data-l="ko"><span>#카페</span><span>#비오는날</span><span>#읽다만책</span></div>
+          <div class="inbox sent"><span data-l="en">Took out my <em>#halfreadbook</em> at the <em>#cafe</em>. Maybe it was the <em>#rainyday</em>, but I could really focus.</span><span data-l="ko"><em>#카페</em>에서 <em>#읽다만책</em>을 꺼냈다. <em>#비오는날</em>이라 그런지 집중이 잘 됐다.</span></div>
+          <div class="streak"><i style="opacity:.25"></i><i style="opacity:.45"></i><i style="opacity:.7"></i><i></i><span class="s11" style="margin-left:4px"><span data-l="en">day 4</span><span data-l="ko">4일째 기록 중</span></span></div>
+        </div>
+        <div class="txt">
+          <h3>tagtale<span class="dot">.</span></h3>
+          <p class="one"><span data-l="en">a day, completed with tags</span><span data-l="ko">태그로 완성하는 하루</span></p>
+          <p class="d"><span data-l="en">A diary for the happily lazy.<br>Pick a few tags, and today’s sentence writes itself.<br>No writing needed — just tag, and your day is kept.</span><span data-l="ko">귀차니스트를 위한 다이어리.<br>태그 몇 개만 고르면 오늘의 문장이 완성됩니다.<br>쓰지 않아도, 붙이기만 해도 하루는 기록됩니다.</span></p>
+          <ul class="chips"><li><span data-l="en">minimal journaling</span><span data-l="ko">최소한의 기록</span></li><li><span data-l="en">tag-based diary</span><span data-l="ko">태그 기반 일기</span></li><li><span data-l="en">auto-written sentences</span><span data-l="ko">자동 문장 생성</span></li></ul>
+        </div>
+      </article>
+
+      <article class="card p rev fade-in">
+        <div class="phone" role="img" data-aria-en="penny stroll preview: a November budget, footprints on an autumn coast, spending by category" data-aria-ko="penny stroll 화면 예시: 11월 예산과 가을 해안길 위의 발자국, 항목별 지출">
+          <div><div class="s11"><span data-l="en">November budget</span><span data-l="ko">11월 예산</span></div><div class="amt"><span data-l="en">$ 620</span><span data-l="ko">₩ 820,000</span></div></div>
+          <div class="inbox coast">
+            <svg viewBox="0 0 180 80" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 34 C30 22 52 46 90 34 S150 22 180 32" fill="none" stroke="#b0a4c0" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 4"/>
+              <g fill="#b0a4c0">
+                <ellipse cx="28" cy="58" rx="3" ry="4" opacity=".35"/><ellipse cx="54" cy="52" rx="3" ry="4" opacity=".5"/>
+                <ellipse cx="80" cy="58" rx="3" ry="4" opacity=".65"/><ellipse cx="106" cy="52" rx="3" ry="4" opacity=".8"/>
+                <ellipse cx="132" cy="58" rx="3" ry="4"/>
+              </g>
+            </svg>
+            <div class="s11" style="text-align:right;margin-top:-14px"><span data-l="en">autumn coast</span><span data-l="ko">가을 해안길</span></div>
+          </div>
+          <div class="bars">
+            <div class="bar"><div class="row"><span><span data-l="en">food</span><span data-l="ko">식비</span></span><span><span data-l="en">$210</span><span data-l="ko">₩280,000</span></span></div><div class="tr"><b style="width:65%"></b></div></div>
+            <div class="bar"><div class="row"><span><span data-l="en">transport</span><span data-l="ko">교통</span></span><span><span data-l="en">$64</span><span data-l="ko">₩85,000</span></span></div><div class="tr"><b style="width:35%;opacity:.7"></b></div></div>
+            <div class="bar"><div class="row"><span><span data-l="en">cafés</span><span data-l="ko">카페</span></span><span><span data-l="en">$32</span><span data-l="ko">₩42,000</span></span></div><div class="tr"><b style="width:22%;opacity:.45"></b></div></div>
+          </div>
+        </div>
+        <div class="txt">
+          <h3>penny stroll</h3>
+          <p class="one"><span data-l="en">spending, logged like a stroll</span><span data-l="ko">산책하듯 기록하는 지출</span></p>
+          <p class="d"><span data-l="en">Set a monthly budget, then log as you stroll.<br>Each amount leaves a small footprint<br>on a coastal path that changes with the seasons.<br>A budget book that’s just enough — never a grind.</span><span data-l="ko">한 달 예산을 세우고, 산책하듯 기록합니다.<br>금액을 입력하면 계절마다 달라지는 해안길에<br>작은 발자국이 하나 찍힙니다.<br>빡세지 않은, 딱 그 정도의 가계부.</span></p>
+          <ul class="chips"><li><span data-l="en">monthly budget</span><span data-l="ko">월간 예산</span></li><li><span data-l="en">spending goals</span><span data-l="ko">지출 목표</span></li><li><span data-l="en">friend challenges</span><span data-l="ko">친구 챌린지</span></li><li><span data-l="en">seasonal themes</span><span data-l="ko">계절 테마</span></li></ul>
+        </div>
+      </article>
+
+      <article class="card m fade-in">
+        <div class="phone" role="img" data-aria-en="pagemoor preview: your shelf, progress on the book you’re reading, a saved line" data-aria-ko="pagemoor 화면 예시: 내 책장, 읽는 중인 책의 진행률, 간직한 문장">
+          <div class="s11"><span data-l="en">my shelf</span><span data-l="ko">내 책장</span></div>
+          <div class="shelf" aria-hidden="true">
+            <i style="width:14px;height:86px;opacity:.45"></i><i style="width:10px;height:64px;opacity:.25"></i>
+            <i style="width:18px;height:110px;opacity:.6"></i><i style="width:12px;height:78px;opacity:.3"></i>
+            <i style="width:16px;height:96px;opacity:.5"></i><i style="width:10px;height:60px;opacity:.2"></i>
+            <i style="width:14px;height:102px;opacity:.4"></i><i style="width:18px;height:72px;opacity:.55"></i>
+            <i style="width:12px;height:90px;opacity:.35"></i>
+          </div>
+          <div class="inbox now">
+            <div class="t"><span data-l="en">reading</span><span data-l="ko">읽는 중</span></div>
+            <div class="b"><span data-l="en">Walden</span><span data-l="ko">월든</span></div>
+            <div class="tr"><b></b></div>
+            <div class="pg">90 / 224p</div>
+          </div>
+          <div class="hl"><q><span data-l="en">I wished to live deliberately.</span><span data-l="ko">나는 신중하게 살고 싶었다.</span></q><span>p.90</span></div>
+        </div>
+        <div class="txt">
+          <h3>pagemoor</h3>
+          <p class="one"><span data-l="en">a moor where your reading grows</span><span data-l="ko">나의 독서가 쌓이는 황야</span></p>
+          <p class="d"><span data-l="en">Finished, reading, to read, paused —<br>your own shelf grows one book at a time.<br>Feel your reading rhythm and keep the lines you love.<br>The more you log, the wider your moor.</span><span data-l="ko">완독, 읽는 중, 읽을 책, 멈춤 —<br>나만의 책장이 한 권씩 쌓여갑니다.<br>독서 리듬을 느끼고, 책 속 문장을 간직하세요.<br>기록할수록 넓어지는 나만의 황야.</span></p>
+          <ul class="chips"><li><span data-l="en">reading log</span><span data-l="ko">독서 기록</span></li><li><span data-l="en">highlights</span><span data-l="ko">하이라이트</span></li><li><span data-l="en">reading rhythm</span><span data-l="ko">독서 리듬</span></li><li><span data-l="en">your own shelf</span><span data-l="ko">나만의 책장</span></li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta gutter" id="contact">
+    <div class="rule fade-in" aria-hidden="true"></div>
+    <h2 class="fade-in"><span data-l="en">records don’t have to be heavy<span class="dot">.</span></span><span data-l="ko">기록은 무겁지 않아도 됩니다<span class="dot">.</span></span></h2>
+    <p class="fade-in"><span data-l="en">Soon, your light records begin.</span><span data-l="ko">곧, 당신의 가벼운 기록이 시작됩니다.</span></p>
+    <div class="btns fade-in">
+      <a class="btn fill" id="news" href="mailto:atelieroddmorrow@gmail.com?subject=Updates"><span data-l="en">get updates</span><span data-l="ko">소식 받기</span></a>
+      <a class="btn ghost" href="#apps"><span data-l="en">learn more</span><span data-l="ko">더 알아보기</span></a>
+    </div>
+    <p class="mailline fade-in"><span data-l="en">Sign up for updates by email</span><span data-l="ko">소식 받기는 메일로 신청해 주세요</span> · <code>atelieroddmorrow@gmail.com</code></p>
+  </section>
+  <section class="priv gutter" id="privacy">
+    <div class="in">
+      <p class="lab">support &amp; privacy</p>
+      <p class="pd"><span data-l="en">Help, privacy policy and terms for each app.</span><span data-l="ko">앱마다 도움말, 개인정보 처리방침, 이용약관이 따로 있어요.</span></p>
+      <ul class="plist">
+        <li><span class="an" style="color:var(--om-pagemoor)">pagemoor</span>
+          <span data-l="en"><a href="https://atelieroddmorrow.github.io/pagemoor/support.html">support</a> <a href="https://atelieroddmorrow.github.io/pagemoor/privacy.html">privacy policy</a> <a href="https://atelieroddmorrow.github.io/pagemoor/terms.html">terms</a></span>
+          <span data-l="ko"><a href="https://atelieroddmorrow.github.io/pagemoor/support-ko.html">지원</a> <a href="https://atelieroddmorrow.github.io/pagemoor/privacy-ko.html">개인정보 처리방침</a> <a href="https://atelieroddmorrow.github.io/pagemoor/terms-ko.html">이용약관</a></span></li>
+        <li><span class="an" style="color:var(--om-penny)">penny stroll</span><span class="soon"><span data-l="en">published at launch</span><span data-l="ko">출시할 때 공개</span></span></li>
+        <li><span class="an" style="color:var(--om-tagtail)">tagtale.</span>
+          <span data-l="en"><a href="https://atelieroddmorrow.github.io/tagtale/support.html">support</a> <a href="https://atelieroddmorrow.github.io/tagtale/privacy.html">privacy policy</a> <a href="https://atelieroddmorrow.github.io/tagtale/terms.html">terms</a></span>
+          <span data-l="ko"><a href="https://atelieroddmorrow.github.io/tagtale/support-ko.html">지원</a> <a href="https://atelieroddmorrow.github.io/tagtale/privacy-ko.html">개인정보 처리방침</a> <a href="https://atelieroddmorrow.github.io/tagtale/terms-ko.html">이용약관</a></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter">
+  <div class="in">
+    <div class="row">
+      <div><div class="nm">atelier<span class="dot">.</span> oddmorrow</div><div class="tag"><span data-l="en">an atelier turning everyday records into quiet landscapes</span><span data-l="ko">일상의 기록을 조용한 풍경으로 만드는 공방</span></div></div>
+      <div class="links">
+        <a href="mailto:atelieroddmorrow@gmail.com">email</a>
+        <a href="#privacy">support</a>
+        <a href="#privacy">privacy</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 atelier. oddmorrow. all rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+
+  const root = document.documentElement;
+  const news = document.getElementById('news');
+  const setLang = (l) => {
+    root.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'));
+    document.querySelectorAll('[data-aria-en]').forEach(e => e.setAttribute('aria-label', e.dataset['aria' + (l === 'ko' ? 'Ko' : 'En')]));
+    news.href = 'mailto:atelieroddmorrow@gmail.com?subject=' + encodeURIComponent(l === 'ko' ? '소식 받기' : 'Updates');
+    try { localStorage.setItem('om-lang', l); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('om-lang'); } catch (e) {}
+  setLang(saved === 'ko' ? 'ko' : 'en');
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  const els = document.querySelectorAll('.fade-in');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => e.classList.add('visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    const hero = document.querySelectorAll('.hero .fade-in');
+    setTimeout(() => hero.forEach((e, i) => setTimeout(() => e.classList.add('visible'), i * 120)), 300);
+    els.forEach(e => { if (!e.closest('.hero')) io.observe(e); });
+  }
+}
+</script>
+</body>
+</html>
