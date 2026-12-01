@@ -165,6 +165,11 @@ html[lang="ko"] .psent{font-family:var(--sans);font-size:14px;line-height:1.9}
 .faq h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 4px}
 .faq p{margin:0;font-size:14px;color:var(--om-text-muted)}
 
+/* 12/1 통일 보완 */
+@media (min-width:961px){.stage{width:512px;justify-self:end}}
+.fc{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start}
+.features{row-gap:20px}
+nav.top a:focus-visible,footer.ft a:focus-visible,.lang button:focus-visible{outline-color:var(--om-app)}
 .fade-in{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
 .fade-in.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade-in{opacity:1;transform:none}html{scroll-behavior:auto}}
