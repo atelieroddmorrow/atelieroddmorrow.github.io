@@ -206,6 +206,7 @@ nav.top ul a:hover{color:var(--om-text)}
 .lang button:hover{color:var(--om-text)}
 .lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
 .lang button:focus-visible{outline:1px solid var(--om-accent);outline-offset:-2px}
+.lang button{box-sizing:border-box}
 footer.ft{border-top:1px solid var(--om-border);padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
 footer.ft .in{max-width:1120px;margin:0 auto;padding-top:40px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
 footer.ft .fr{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
@@ -419,7 +420,6 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
         <p class="lead fade-in" style="margin-top:16px"><span data-l="en">Write to us with your device model, iOS version and app version (Settings › App info).</span><span data-l="ko">기기 모델, iOS 버전, 앱 버전(설정 › 앱 정보)을 함께 적어 메일을 보내 주세요.</span></p>
         <div class="acts fade-in">
           <a class="mailbtn" id="mailbtn" href="mailto:atelieroddmorrow@gmail.com?subject=tagtale.%20support">atelieroddmorrow@gmail.com</a>
-          <a class="guide" id="guide" href="https://atelieroddmorrow.github.io/tagtale/support.html"><span data-l="en">full support guide →</span><span data-l="ko">전체 지원 안내 →</span></a>
         </div>
       </div>
       <ul class="faq">
@@ -543,12 +543,11 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
   cal.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; day = +b.dataset.d; drawCal(); });
 
   /* ---------- language ---------- */
-  const mailbtn = document.getElementById('mailbtn'), guide = document.getElementById('guide');
+  const mailbtn = document.getElementById('mailbtn');
   const setLang = (l) => {
     root.lang = l;
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'));
     mailbtn.href = 'mailto:atelieroddmorrow@gmail.com?subject=' + encodeURIComponent(l === 'ko' ? 'tagtale. 문의' : 'tagtale. support');
-    guide.href = 'https://atelieroddmorrow.github.io/tagtale/' + (l === 'ko' ? 'support-ko.html' : 'support.html');
     drawHero(); drawPre(); drawNotif(); drawCal(); if (sentEl.clientWidth) fitSent();
     try { localStorage.setItem('om-lang', l); } catch (e) {}
   };
