@@ -72,7 +72,7 @@ html[lang="ko"] .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.2;letter-s
 .rh,.rf{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--om-text-dim);letter-spacing:.5px;padding:10px 0}
 .rh{border-bottom:1px dashed var(--om-border)}
 .rf{border-top:1px dashed var(--om-border)}
-.lines{list-style:none;margin:0;padding:10px 0;border-bottom:1px dashed var(--om-border);display:grid;gap:4px}
+.lines{list-style:none;margin:0;padding:10px 0;border-bottom:1px dashed var(--om-border);display:grid;gap:4px;align-content:start;min-height:120px}
 .lines li{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--om-text-muted);font-variant-numeric:tabular-nums}
 .lines li span:last-child{color:var(--om-app);white-space:nowrap}
 .sent{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--om-text);margin:0;padding:14px 0;min-height:96px;transition:opacity .25s}
@@ -462,6 +462,19 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
   let picked = ['clocked_out','delivery','couch'], voice = 'lazy', seed = 0;
   const cloud = document.getElementById('cloud'), voicesEl = document.getElementById('voices');
   const linesEl = document.getElementById('lines'), sentEl = document.getElementById('sent'), byline = document.getElementById('byline');
+  /* 태그·말투를 바꿔도 박스 높이가 그대로이도록, 나올 수 있는 가장 긴 문장 높이를 미리 재 둔다(왼쪽 제목이 흔들리지 않게). */
+  const fitSent = () => {
+    const l = L(), probe = sentEl.cloneNode(false);
+    probe.removeAttribute('id'); probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + sentEl.clientWidth + 'px';
+    sentEl.parentNode.appendChild(probe);
+    let max = 0;
+    for (const k in D.sent) for (const v in D.sent[k]) for (const t of D.sent[k][v][l]) { probe.textContent = t; max = Math.max(max, probe.offsetHeight); }
+    probe.remove();
+    sentEl.style.minHeight = max + 'px';
+  };
+  let fitW = 0;
+  new ResizeObserver(() => { const w = sentEl.clientWidth; if (w && w !== fitW) { fitW = w; fitSent(); } }).observe(sentEl);
   const drawHero = () => {
     const l = L();
     cloud.innerHTML = TAGS.map(id => `<button type="button" class="tag" data-t="${id}" aria-pressed="${picked.includes(id)}">${esc(D.tags[id][l])}</button>`).join('');
@@ -536,7 +549,7 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'));
     mailbtn.href = 'mailto:atelieroddmorrow@gmail.com?subject=' + encodeURIComponent(l === 'ko' ? 'tagtale. 문의' : 'tagtale. support');
     guide.href = 'https://atelieroddmorrow.github.io/tagtale/' + (l === 'ko' ? 'support-ko.html' : 'support.html');
-    drawHero(); drawPre(); drawNotif(); drawCal();
+    drawHero(); drawPre(); drawNotif(); drawCal(); if (sentEl.clientWidth) fitSent();
     try { localStorage.setItem('om-lang', l); } catch (e) {}
   };
   let saved = null; try { saved = localStorage.getItem('om-lang'); } catch (e) {}
