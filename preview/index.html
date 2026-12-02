@@ -22,7 +22,7 @@
 :root{
   --om-bg:#0e0e10; --om-bg-soft:#141418; --om-card:#1a1a20; --om-card-hover:#22222a; --om-border:#2a2a34;
   --om-text:#e8e6e3; --om-text-muted:#8a8890; --om-text-dim:#5a5862;
-  --om-accent:#c4a882; --om-tagtail:#a8b4a0; --om-penny:#b0a4c0; --om-pagemoor:#c4a882;
+  --om-accent:#c4a882; --om-tagtail:#a8b4a0; --om-penny:#d4a3ae; --om-pagemoor:#c4a882;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
   color-scheme:dark;
@@ -114,11 +114,12 @@ section{padding-top:72px;padding-bottom:72px}
 
 /* penny mock */
 .amt{font-size:20px;font-weight:300;color:var(--om-penny);letter-spacing:.5px;line-height:1.2}
-.coast svg{display:block;width:100%;height:80px}
-.bars{display:flex;flex-direction:column;gap:12px;margin-top:auto}
-.bar .row{display:flex;justify-content:space-between;font-size:11px;color:var(--om-text-muted);margin-bottom:6px}
-.bar .tr{height:4px;border-radius:2px;background:rgba(176,164,192,.1);overflow:hidden}
-.bar .tr b{display:block;height:100%;border-radius:2px;background:var(--om-penny)}
+.trail{display:flex;flex-direction:column;gap:8px;padding:12px 12px 10px}
+.trail .r{display:flex;justify-content:space-between;font-size:11px;color:var(--om-text-muted)}
+.trail .r em{font-style:normal;color:var(--om-penny);font-size:10px}
+.trail svg{display:block;width:100%;height:40px;overflow:visible}
+.flagto{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--om-text-muted);border-top:1px solid var(--om-border);padding-top:10px}
+.flagto b{font-weight:300;color:var(--om-penny);font-size:13px;white-space:nowrap}
 
 /* pagemoor mock */
 .shelf{display:flex;align-items:flex-end;gap:5px;height:118px;padding:0 4px;border-bottom:1px solid var(--om-border)}
@@ -326,30 +327,23 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
       </article>
 
       <article class="card p rev fade-in">
-        <div class="phone" role="img" data-aria-en="penny stroll preview: a November budget, footprints on an autumn coast, spending by category" data-aria-ko="penny stroll 화면 예시: 11월 예산과 가을 해안길 위의 발자국, 항목별 지출">
-          <div><div class="s11"><span data-l="en">November budget</span><span data-l="ko">11월 예산</span></div><div class="amt"><span data-l="en">$ 620</span><span data-l="ko">₩ 820,000</span></div></div>
-          <div class="inbox coast">
-            <svg viewBox="0 0 180 80" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 34 C30 22 52 46 90 34 S150 22 180 32" fill="none" stroke="#b0a4c0" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <g fill="#b0a4c0">
-                <ellipse cx="28" cy="58" rx="3" ry="4" opacity=".35"/><ellipse cx="54" cy="52" rx="3" ry="4" opacity=".5"/>
-                <ellipse cx="80" cy="58" rx="3" ry="4" opacity=".65"/><ellipse cx="106" cy="52" rx="3" ry="4" opacity=".8"/>
-                <ellipse cx="132" cy="58" rx="3" ry="4"/>
-              </g>
-            </svg>
-            <div class="s11" style="text-align:right;margin-top:-14px"><span data-l="en">autumn coast</span><span data-l="ko">가을 해안길</span></div>
+        <div class="phone" role="img" data-aria-en="penny stroll preview: money left this December, footprints on three tracks, and a small flag on the café track" data-aria-ko="penny stroll 화면 예시: 12월에 쓸 수 있는 돈, 세 갈래 트랙 위 발자국, 카페 트랙의 작은 깃발">
+          <div><div class="s11"><span data-l="en">December · left to spend</span><span data-l="ko">12월 · 쓸 수 있는 돈</span></div><div class="amt"><span data-l="en">$ 236</span><span data-l="ko">₩ 312,000</span></div></div>
+          <div class="inbox trail">
+            <div class="r"><span><span data-l="en">food</span><span data-l="ko">식비</span></span><span><span data-l="en">$192</span><span data-l="ko">₩254,000</span></span></div>
+            <svg viewBox="0 0 160 30" aria-hidden="true"><path d="M0 17 C30 11 55 23 80 17 S130 11 160 16" fill="none" stroke="#d4a3ae" stroke-opacity=".25" stroke-dasharray="2 4"/><ellipse cx="8" cy="19.1" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.30"/><ellipse cx="19" cy="12.0" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.39"/><ellipse cx="30" cy="17.2" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.47"/><g fill="#c4a882" opacity="0.40"><circle cx="24.7" cy="9.2" r="1"/><circle cx="27.3" cy="9.7" r="1"/></g><ellipse cx="41" cy="11.0" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.56"/><ellipse cx="52" cy="17.3" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.65"/><g fill="#c4a882" opacity="0.55"><circle cx="46.7" cy="9.3" r="1"/><circle cx="49.3" cy="9.8" r="1"/></g><ellipse cx="63" cy="12.1" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.74"/><ellipse cx="74" cy="19.3" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.82"/><g fill="#c4a882" opacity="0.70"><circle cx="68.7" cy="11.3" r="1"/><circle cx="71.3" cy="11.8" r="1"/></g><ellipse cx="85" cy="14.6" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.91"/><ellipse cx="96" cy="21.8" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="1.00"/><g fill="#c4a882" opacity="0.85"><circle cx="90.7" cy="13.8" r="1"/><circle cx="93.3" cy="14.3" r="1"/></g></svg>
+            <div class="r"><span><span data-l="en">cafés</span><span data-l="ko">카페·간식</span></span><span><span data-l="en">$54</span><span data-l="ko">₩72,000</span></span></div>
+            <svg viewBox="0 0 160 30" aria-hidden="true"><path d="M0 17 C30 11 55 23 80 17 S130 11 160 16" fill="none" stroke="#d4a3ae" stroke-opacity=".25" stroke-dasharray="2 4"/><ellipse cx="8" cy="19.1" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.30"/><ellipse cx="19" cy="12.0" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.42"/><ellipse cx="30" cy="17.2" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.53"/><g fill="#c4a882" opacity="0.45"><circle cx="24.7" cy="9.2" r="1"/><circle cx="27.3" cy="9.7" r="1"/></g><ellipse cx="41" cy="11.0" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.65"/><ellipse cx="52" cy="17.3" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.77"/><g fill="#c4a882" opacity="0.65"><circle cx="46.7" cy="9.3" r="1"/><circle cx="49.3" cy="9.8" r="1"/></g><ellipse cx="63" cy="12.1" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.88"/><ellipse cx="74" cy="19.3" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="1.00"/><g fill="#c4a882" opacity="0.85"><circle cx="68.7" cy="11.3" r="1"/><circle cx="71.3" cy="11.8" r="1"/></g><line x1="118" y1="2" x2="118" y2="20" stroke="#8a8890"/><path d="M118 2 L127 5 L118 8 Z" fill="#c4a882"/></svg>
+            <div class="r"><span><span data-l="en">books</span><span data-l="ko">책·문구</span></span><em><span data-l="en">this month</span><span data-l="ko">이달의 길</span></em></div>
+            <svg viewBox="0 0 160 30" aria-hidden="true"><path d="M0 17 C30 11 55 23 80 17 S130 11 160 16" fill="none" stroke="#d4a3ae" stroke-opacity=".25" stroke-dasharray="2 4"/><ellipse cx="8" cy="19.1" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.30"/><ellipse cx="19" cy="12.0" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.53"/><ellipse cx="30" cy="17.2" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="0.77"/><g fill="#c4a882" opacity="0.65"><circle cx="24.7" cy="9.2" r="1"/><circle cx="27.3" cy="9.7" r="1"/></g><ellipse cx="41" cy="11.0" rx="2.8" ry="1.7" fill="#d4a3ae" opacity="1.00"/></svg>
           </div>
-          <div class="bars">
-            <div class="bar"><div class="row"><span><span data-l="en">food</span><span data-l="ko">식비</span></span><span><span data-l="en">$210</span><span data-l="ko">₩280,000</span></span></div><div class="tr"><b style="width:65%"></b></div></div>
-            <div class="bar"><div class="row"><span><span data-l="en">transport</span><span data-l="ko">교통</span></span><span><span data-l="en">$64</span><span data-l="ko">₩85,000</span></span></div><div class="tr"><b style="width:35%;opacity:.7"></b></div></div>
-            <div class="bar"><div class="row"><span><span data-l="en">cafés</span><span data-l="ko">카페</span></span><span><span data-l="en">$32</span><span data-l="ko">₩42,000</span></span></div><div class="tr"><b style="width:22%;opacity:.45"></b></div></div>
-          </div>
+          <div class="flagto"><span><span data-l="en">to the café flag</span><span data-l="ko">카페 깃발까지</span></span><b><span data-l="en">$ 36</span><span data-l="ko">₩ 48,000</span></b></div>
         </div>
         <div class="txt">
           <h3>penny stroll</h3>
-          <p class="one"><span data-l="en">spending, logged like a stroll</span><span data-l="ko">산책하듯 기록하는 지출</span></p>
-          <p class="d"><span data-l="en">Set a monthly budget, then log as you stroll.<br>Each amount leaves a small footprint<br>on a coastal path that changes with the seasons.<br>A budget book that’s just enough — never a grind.</span><span data-l="ko">한 달 예산을 세우고, 산책하듯 기록합니다.<br>금액을 입력하면 계절마다 달라지는 해안길에<br>작은 발자국이 하나 찍힙니다.<br>빡세지 않은, 딱 그 정도의 가계부.</span></p>
-          <ul class="chips"><li><span data-l="en">monthly budget</span><span data-l="ko">월간 예산</span></li><li><span data-l="en">spending goals</span><span data-l="ko">지출 목표</span></li><li><span data-l="en">friend challenges</span><span data-l="ko">친구 챌린지</span></li><li><span data-l="en">seasonal themes</span><span data-l="ko">계절 테마</span></li></ul>
+          <p class="one"><span data-l="en">this month’s spending, logged like a stroll</span><span data-l="ko">이번 달 지출을, 산책하듯 가볍게</span></p>
+          <p class="d"><span data-l="en">Enter what you spent today, and a red-hooded girl<br>and her squirrel leave footprints on the path.<br>Follow three tracks to see where your money went<br>and how much is left to spend.</span><span data-l="ko">오늘 쓴 금액을 입력하면 빨간 망토 소녀와<br>다람쥐의 발자국이 길 위에 찍혀요.<br>세 갈래 트랙을 따라 어디에 얼마를 썼는지,<br>쓸 수 있는 돈이 얼마나 남았는지 살펴보세요.</span></p>
+          <ul class="chips"><li><span data-l="en">one number is enough</span><span data-l="ko">금액 하나로 기록</span></li><li><span data-l="en">three tracks</span><span data-l="ko">세 갈래 트랙</span></li><li><span data-l="en">goal flag</span><span data-l="ko">목표 깃발</span></li><li><span data-l="en">four seasons</span><span data-l="ko">사계절 산책길</span></li></ul>
         </div>
       </article>
 
