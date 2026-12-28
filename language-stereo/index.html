@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- 출시 전에는 검색에 나오지 않게 한다. 출시할 때 아래 한 줄을 지운다 -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>랭기지 스테레오: 듣고 말하는 영어</title>
+<meta name="description" content="랭기지 스테레오는 하루 2분, 영어를 듣고 소리 내어 따라 말하는 연습 앱이에요. 상황 대화, 억양, 발음, 듣기평가를 한곳에서 연습해요.">
+<meta property="og:title" content="랭기지 스테레오: 듣고 말하는 영어">
+<meta property="og:description" content="하루 2분, 영어를 듣고 소리 내어 따라 말해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atelieroddmorrow.github.io/language-stereo/">
+<meta property="og:image" content="https://atelieroddmorrow.github.io/language-stereo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://atelieroddmorrow.github.io/language-stereo/">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Noto+Sans+KR:wght@200..700&amp;family=Noto+Serif+KR:wght@500&amp;display=swap">
+<style>
+:root{
+  --om-bg:#0e0e10;--om-bg-soft:#141418;--om-card:#1a1a20;--om-card-hover:#22222a;--om-border:#2a2a34;
+  --om-text:#e8e6e3;--om-text-muted:#8a8890;--om-text-dim:#5a5862;--om-accent:#F4511E;
+  --om-plank:#23232b;--om-plank-edge:#17171d;--pen-y:rgba(244,81,30,.34);--pen-b:rgba(150,184,224,.3);--pen:var(--pen-y);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--om-bg);color:var(--om-text);font:300 15px/1.8 var(--sans);word-break:keep-all;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.g{color:var(--om-accent)}
+.g.om-g{color:#c4a882}
+.gut{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.w{max-width:1120px;margin:0 auto}
+.serif{font-family:var(--serif)}
+.lab{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--om-accent);margin:0 0 16px;font-weight:400}
+h2.t{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:.5px;margin:0;text-wrap:balance}
+.lead{color:var(--om-text-muted);margin:0}
+section{padding-top:72px;padding-bottom:72px}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,14,16,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(42,42,52,.5);padding-top:env(safe-area-inset-top,0px)}
+nav.top .in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;gap:20px}
+.crumb{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:17px;white-space:nowrap;letter-spacing:.5px}
+.crumb .om{color:var(--om-text-muted)} .crumb .om:hover{color:var(--om-text)}
+.crumb .sl{color:var(--om-text-dim)}
+.crumb .pm{display:flex;align-items:center;gap:7px;color:var(--om-text)}
+.crumb svg{width:15px;height:18px;flex:none}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px}
+nav.top ul a{color:var(--om-text-muted);display:inline-block;padding:12px 0;transition:color .3s}
+nav.top ul a:hover{color:var(--om-text)}
+.lang{display:flex;border:1px solid var(--om-border);border-radius:100px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:6px 12px;color:var(--om-text-dim);transition:color .3s}
+.lang button:hover{color:var(--om-text)}
+.lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+:focus-visible{outline:1px solid var(--om-accent);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;display:flex;align-items:center;padding-top:132px;padding-bottom:72px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:720px;height:720px;max-width:150vw;max-height:150vw;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(244,81,30,.065) 0%,rgba(244,81,30,0) 70%);pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;width:100%}
+.by{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1px;color:var(--om-text-dim);margin:0 0 24px}
+.by i{width:6px;height:6px;border-radius:50%;background:var(--om-accent);opacity:.7;display:block}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,5.6vw,68px);line-height:1.08;letter-spacing:1px;margin:0 0 24px}
+.hero .lead{font-size:16px;max-width:460px;margin-bottom:32px}
+html[lang="ko"] .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.2;letter-spacing:0}
+.badge{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:24px;font-size:13px;color:var(--om-text-dim)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--om-border);border-radius:100px;padding:6px 14px;color:var(--om-text);font-size:12px;letter-spacing:.5px}
+.pill svg{width:14px;height:14px;color:var(--om-accent)}
+.points{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:var(--om-text-muted);margin:0;padding:0;list-style:none}
+.points li{display:flex;align-items:center;gap:14px}
+.points li+li::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--om-accent);opacity:.7}
+.points li{white-space:nowrap}
+@media (max-width:430px){.points{gap:8px 6px;font-size:12px}.points li{gap:6px}}
+@media (max-width:374px){.points{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 10px}.points li{gap:10px}.points li:nth-child(odd)::before{display:none}}
+
+/* shelf stage */
+.stage{position:relative;background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:20px;padding:18px 18px 0;overflow:hidden}
+.stage::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent);opacity:.6}
+/* features */
+.head2{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:56px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fc{position:relative;background:var(--om-card);border:1px solid var(--om-border);border-radius:16px;padding:16px 16px 28px;overflow:hidden;
+  transition:background .4s,border-color .4s,transform .4s,opacity .75s}
+.fc::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent);opacity:0;transition:opacity .4s}
+.fc:hover{background:var(--om-card-hover);border-color:rgba(244,81,30,.3)}
+.fc.visible:hover{transform:translateY(-4px)}
+.fc:hover::before{opacity:1}
+.panel{background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:12px;min-height:224px;height:auto;padding:18px;margin-bottom:24px;position:relative;overflow:hidden}
+.fc h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25;margin:0 12px 8px;letter-spacing:.3px}
+.fc p{margin:0 12px;color:var(--om-text-muted);font-size:14px}
+/* more */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;padding-top:40px;border-top:1px solid var(--om-border)}
+.more svg{width:22px;height:22px;color:var(--om-accent);margin-bottom:12px}
+.more h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 4px}
+.more p{margin:0;font-size:14px;color:var(--om-text-muted)}
+
+/* privacy */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.pv div{border-top:1px solid var(--om-border);padding-top:20px}
+.pv h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 6px}
+.pv p{margin:0;font-size:14px;color:var(--om-text-muted)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.plan{position:relative;background:var(--om-card);border:1px solid var(--om-border);border-radius:16px;padding:32px 32px 28px;overflow:hidden}
+.plan.pro{background:linear-gradient(180deg,rgba(244,81,30,.07),rgba(244,81,30,0) 60%),var(--om-card)}
+.plan.pro::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent)}
+.plan h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0;line-height:1.1}
+.plan .sub{font-size:12px;color:var(--om-text-dim);letter-spacing:.5px;margin:6px 0 24px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:flex;gap:12px;font-size:14px;color:var(--om-text-muted)}
+.plan li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--om-text-dim);margin-top:10px}
+.plan.pro li::before{background:var(--om-accent)}
+.plan .note{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--om-border);font-size:12px;color:var(--om-text-dim)}
+
+/* support */
+.sup{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.mailbtn{display:inline-flex;align-items:center;min-height:46px;margin-top:28px;border-radius:100px;padding:12px 26px;background:var(--om-accent);color:var(--om-bg);font-size:14px;font-weight:400;letter-spacing:.3px;transition:transform .3s}
+.get{display:inline-flex;align-items:center;min-height:48px;border-radius:100px;padding:12px 28px;background:var(--om-accent);color:var(--om-bg);font-size:15px;font-weight:400;letter-spacing:.2px;transition:transform .3s}
+.get:hover{transform:translateY(-2px)}
+.date{display:inline-flex;align-items:center;min-height:48px;border-radius:100px;padding:12px 28px;border:1px solid var(--om-accent);color:var(--om-accent);font-size:15px;letter-spacing:.2px;white-space:nowrap}
+.getrow{display:flex;justify-content:center;margin-top:44px}
+.mailbtn:hover{transform:translateY(-2px)}
+.faq{list-style:none;margin:0;padding:0;border-top:1px solid var(--om-border)}
+.faq li{border-bottom:1px solid var(--om-border);padding:22px 0}
+.faq h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 4px}
+.faq p{margin:0;font-size:14px;color:var(--om-text-muted)}
+
+/* footer */
+footer{border-top:1px solid var(--om-border)}
+footer .w{padding-top:40px;padding-bottom:32px}
+footer .fr{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .nm{font-family:var(--serif);font-size:16px;color:var(--om-text-muted)}
+footer .tg{font-size:12px;color:var(--om-text-dim)}
+footer .ln{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--om-text-dim)}
+footer .ln a:hover{color:var(--om-text-muted)}
+footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin:40px 0 0}
+
+.fc{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start}
+.features{row-gap:20px}
+
+/* motion */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
+.fade-in.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade-in{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* 12/1: 큰 화면에서는 책장 박스를 512×512 정사각형으로 */
+@media (min-width:961px){
+  .stage{width:512px;height:512px;justify-self:end;display:flex;flex-direction:column}
+  .stage .cap{margin-top:auto}
+}
+@media (max-width:960px){
+  .hero .w,.head2,.sup{grid-template-columns:1fr}
+  .hero .w{gap:48px}
+  .head2{gap:16px}
+}
+@media (max-width:720px){
+  .gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  section{padding-top:56px;padding-bottom:56px}
+  .hero{padding-top:108px;padding-bottom:56px}
+  .features,.plans{grid-template-columns:1fr}
+  .more,.pv{grid-template-columns:1fr;gap:24px}
+  .plan{padding:28px 24px 24px}
+  nav.top ul{gap:16px}
+}
+@media (max-width:480px){
+  .gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  nav.top ul li:nth-child(2){display:none}
+  .crumb .om,.crumb .sl{display:none}
+  .panel{padding:14px}
+  .stage{padding:14px 12px 0}.cap{margin:0 -12px;padding:12px}
+}
+@media (max-width:400px){
+}
+
+/* ===== atelier. oddmorrow 공통 상단·하단 메뉴 (브랜드 홈·앱 페이지 동일) ===== */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,14,16,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(42,42,52,.5);padding-top:env(safe-area-inset-top,0px)}
+nav.top .in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;gap:24px;
+  padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.mk{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;letter-spacing:1px;white-space:nowrap;line-height:1}
+.mk a{color:inherit;text-decoration:none}
+.mk .om b{font-weight:400;color:var(--om-text)} .mk .om span{font-weight:300;color:var(--om-text-muted)}
+.mk .om.sub b{color:var(--om-text-muted)}
+.mk .om:hover b,.mk .om:hover span{color:var(--om-text)}
+.mk .sl{color:var(--om-text-dim);font-weight:300}
+.mk .app{display:flex;align-items:center;gap:8px;color:var(--om-text);font-weight:400}
+.mk .app svg{width:15px;height:18px;flex:none}
+nav.top ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px;letter-spacing:.5px}
+nav.top ul a{color:var(--om-text-muted);text-decoration:none;display:inline-block;padding:12px 0;transition:color .3s}
+nav.top ul a:hover{color:var(--om-text)}
+.lang{display:flex;border:1px solid var(--om-border);border-radius:100px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:6px 12px;color:var(--om-text-dim);transition:color .3s}
+.lang button:hover{color:var(--om-text)}
+.lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+.lang button:focus-visible{outline:1px solid var(--om-accent);outline-offset:-2px}
+footer.ft{border-top:1px solid var(--om-border);padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+footer.ft .in{max-width:1120px;margin:0 auto;padding-top:40px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+footer.ft .fr{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+footer.ft .nm{font-family:var(--serif);font-size:15px;color:var(--om-text-muted);letter-spacing:1px}
+footer.ft .tg{font-size:11px;color:var(--om-text-dim);margin-top:4px}
+footer.ft .ln{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--om-text-dim)}
+footer.ft .ln a{color:inherit;text-decoration:none}
+footer.ft .ln a:hover{color:var(--om-text-muted)}
+footer.ft .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin:40px 0 0}
+nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-accent);outline-offset:4px}
+@media (max-width:720px){nav.top ul{gap:16px}}
+@media (max-width:480px){
+  nav.top .in,footer.ft{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  nav.top .in{gap:16px}
+  nav.top ul li:nth-child(2){display:none}
+  .mk .om.sub,.mk .sl{display:none}
+}
+@media (max-width:400px){
+  nav.top .in{gap:12px}
+  nav.top ul{gap:14px}
+  .mk{font-size:16px;letter-spacing:.5px}
+  .lang button{padding:5px 9px}
+}
+nav.top .app .wm{display:block;width:auto;height:15px;flex:none;position:relative;top:1px}
+
+/* ===== 랭기지 스테레오 ===== M1FIX */
+html{overflow-x:clip}
+/* 제목: 한글은 Noto Sans KR 350으로 고정하고, 얇은 영문·숫자는 500으로 올려 굵기를 맞춘다 */
+.hero h1,h2.t,.fc h3,.more h4,.pv h4,.plan h3,.faq h4{font-family:'Cormorant Garamond','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-weight:350;font-variant-numeric:lining-nums}.lt{font-weight:600}
+.nb{display:inline-block}.lead,.fc>p,.more p,.pv p,.faq p,.plan .note{text-wrap:balance}#quiz{flex-wrap:nowrap}#quiz .bt{white-space:nowrap}.plan .note,.plan .sub{color:var(--om-text-muted)}#wave i{background:#4a4854}#wave i.d{background:var(--om-accent)}
+.mailbtn,.get{color:#fff;font-weight:500}
+.mk .app .logo{width:auto;height:17px;display:block}.mk .app .tw{width:30px;height:15px}
+button{font-family:var(--sans)}
+.bt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:100px;border:1px solid var(--om-border);font:400 13px/1 var(--sans);color:var(--om-text-muted);transition:color .3s,border-color .3s,background .3s}
+.bt:hover{color:var(--om-text)}.bt[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text);border-color:var(--om-text-dim)}
+.pb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;background:var(--om-accent);color:#fff;display:grid;place-items:center;transition:transform .15s}
+.pb.sm{position:relative;width:30px;height:30px}.pb.sm svg{width:13px;height:13px}.pb.sm::after{content:'';position:absolute;inset:-7px}.pb:active{transform:scale(.92)}.pb svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb .z{display:none;stroke-width:4}.pb.on .z{display:block}.pb.on .p{display:none}
+.bt:focus-visible,.pb:focus-visible{outline:1px solid var(--om-accent);outline-offset:3px}
+.stage{display:flex;flex-direction:column;min-height:400px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--om-text-muted)}
+.sb div{display:flex;border:1px solid var(--om-border);border-radius:100px;padding:2px}.sb .bt{min-height:36px;border:0;padding:0 13px;font-size:12px}
+.eyes{flex:1;display:grid;place-items:center;padding:32px 12px 24px}.eyes .tw{width:min(100%,360px);height:auto}
+.eyes .pu{transition:transform .18s ease-out}.eyes .ey{animation:bl 5.2s infinite}@keyframes bl{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.06)}}
+.cap2{display:flex;align-items:center;gap:14px;border-top:1px solid var(--om-border);margin:0 -18px;padding:14px 18px 18px}
+.cap2 p{margin:0;line-height:1.5}.en{font-weight:400;font-size:17px;color:var(--om-text)}.en i,.en b{font-style:normal;font-weight:400;color:var(--om-accent)}.ko{font-size:13px;color:var(--om-text-muted)}
+.panel{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:280px}
+.wave{display:flex;align-items:center;justify-content:space-between;height:120px}.wave i{width:6px;border-radius:6px;background:var(--om-text-dim);transition:background .1s}.wave i.d{background:var(--om-accent)}
+.ln{display:flex;align-items:center;gap:14px}.ln p{margin:0}.fc .ln p{margin:0;line-height:1.5}
+.fc .ln .ko,.fc .cen{font-size:13px}.fc .ln .en{font-size:17px;color:var(--om-text)}
+.gauge{display:block;width:min(100%,260px);margin:0 auto}#ndl{transform-origin:162px 172px;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.fc .cen{margin:0;text-align:center;line-height:1.6}.bts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bub{position:relative;align-self:flex-start;max-width:96%;border-radius:22px;padding:12px 16px;font-size:15px;line-height:1.5;background:var(--om-card-hover);color:var(--om-text)}.bub small{display:block;font-size:12px;color:var(--om-text-muted)}
+.bub.me{align-self:flex-end;background:var(--om-accent);color:#fff}.bub.me small{color:#fff}.talk{display:flex;flex-direction:column;gap:10px;min-height:190px;justify-content:center}
+.tape{display:block;width:min(100%,250px);margin:0 auto}.tape .sp{transform-box:view-box}.tape.on .sp{animation:sp 1.6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tape .roll[data-k="0"] .sp{transform-origin:99px 95px}.tape .roll[data-k="1"] .sp{transform-origin:228px 95px}
+.bt.ok{border-color:var(--om-accent);color:var(--om-text)}.bt.no{opacity:.5;text-decoration:line-through}
+@media (max-width:720px){.stage{min-height:340px}}
+@media (max-width:480px){#quiz .bt{padding:0 13px}.stage{padding:14px 14px 0}.cap2{margin:0 -14px;padding:14px}.panel{padding:16px 14px}nav.top ul li:nth-child(2){display:block}}
+@media (max-width:360px){.en,.fc .ln .en{font-size:14px;white-space:nowrap}.ln{gap:10px}.hero .lead br{display:none}#quiz{gap:5px}#quiz .bt{padding:0 9px;font-size:12px}.bub{font-size:13px;padding:11px 12px;max-width:100%}.sb .bt{padding:0 9px}nav.top ul{gap:12px}.mk .app .logo{height:14px}}
+</style>
+
+<style>
+/* Typography */
+#qr{white-space:pre-line}
+.lab,.hero .by,.faq a{color:#ff916e}
+:root{--om-text-muted:#c3c1c6;--om-text-dim:#aaa8b0;--muted:#c3c1c6;--dim:#aaa8b0;--title:'Cormorant Garamond','Noto Serif KR','AppleMyungjo',Georgia,serif;--body:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif}
+body{font-family:var(--body)}
+h1,h2,h3,h4,.lead,.lede,.faq p,.mailbtn,.cta p,footer a{overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+h1,h2,h3,h4,blockquote{ text-wrap:balance}
+.lead,.lede,.faq p,.more p,.pv p,.fc>p,.txt .d,.philo p{text-wrap:pretty}
+.hero .lead,.lede,.fc>p,.more p,.faq p,.pv p,.txt .d,.cta p{font-weight:400}
+.hero h1,html[lang=ko] .hero h1,h2.t,.apps h2,.cta h2,.philo blockquote,main>h1,.wrap h1{font-family:var(--title);font-weight:500;letter-spacing:-.035em;line-height:1.21}
+.hero h1{font-size:clamp(36px,5.3vw,66px);margin-bottom:22px}
+html[lang=ko] .hero h1{font-size:clamp(32px,4.5vw,54px);line-height:1.28;margin-bottom:22px}
+.hero .lead,.hero .lede,.lead,.philo p.body,.txt p.d,.cta>p:not(.mailline){font-size:17px;line-height:1.78;letter-spacing:-.012em;max-width:46ch;font-weight:400}
+.hero .lead{margin-bottom:30px}.hero .by,.slogan,.txt .one,.names,.date,.cta .mailline{font-size:14px;letter-spacing:.02em;line-height:1.6}
+.slogan{margin-bottom:22px}.hero .by{margin-bottom:20px}
+h2.t,.apps h2,.cta h2,.philo blockquote{font-size:clamp(27px,3vw,38px);line-height:1.35}
+.fc h3,.more h4,.pv h4,.faq h4,.plan h3,.philo h3{font:600 20px/1.42 var(--body);letter-spacing:-.02em;margin-bottom:12px}
+.fc>p,.more p,.pv p,.faq p,.philo p:not(.lab),.plan li,.note,.sup p:not(.lab){font-size:16px;line-height:1.75}
+.lab,html[lang=ko] .lab{font-size:13px;font-weight:600;letter-spacing:.06em;margin-bottom:14px}
+.lang button{font-size:13px}.badge,.getrow,.cbtn{flex-wrap:wrap}
+@media(max-width:600px){.hero .lead,.hero .lede,.lead{font-size:16px;line-height:1.75}.hero .by,.badge .date,.cbtn .date,.getrow .date{font-size:13px}.hero .by{letter-spacing:0}.hero .w>:first-child{min-width:0}.hero .lead{margin-bottom:24px}.slogan{gap:8px}.lang button{padding:5px 7px}.hero h1,html[lang=ko] .hero h1{margin-bottom:18px}.top .brand,.crumb{font-size:15px}}
+@media(max-width:359px){.hero h1,html[lang=ko] .hero h1{font-size:29px}.by{font-size:12px!important}.lang button{padding:4px}.top{gap:4px}.crumb{gap:3px}}
+
+.hero .lead,.lede,.lab,.by,.faq p,.pv p,.more p,.fc>p{font-weight:400}
+.hero .lead,.philo p.body,.fc>p,.faq p,.more p,.pv p,.txt p.d{color:var(--om-text-muted)}
+.top .lang button,.ft .ln,.ft .tg,.ft .cp{letter-spacing:.02em}
+footer.ft .ln,footer.ft .tg,footer.ft .cp{font-size:13px}
+html[lang=ko] .by,html[lang=ko] .lab{letter-spacing:.02em}
+@media(max-width:480px){.hero .lead,.lede{max-width:100%}.cbtn .date,.getrow .date,.badge .date{white-space:normal}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="메뉴">
+  <div class="in">
+    <div class="mk"><a class="om sub" href="https://atelieroddmorrow.github.io/"><b>atelier<span class="g om-g">.</span></b> <span>o.m.</span></a><span class="sl" aria-hidden="true">/</span><a class="app" href="#top" aria-label="랭기지 스테레오"><svg class="tw" viewBox="0 0 760 380" aria-hidden="true"><rect width="760" height="380" rx="190" fill="#F4511E"/><g class="ey" style="transform-origin:190px 190px"><circle cx="190" cy="190" r="128" fill="#fff"/><circle class="pu" cx="190" cy="190" r="44" fill="#15171B"/></g><g class="ey" style="transform-origin:570px 190px"><circle cx="570" cy="190" r="128" fill="#fff"/><circle class="pu" cx="570" cy="190" r="44" fill="#15171B"/></g></svg><svg class="logo" viewBox="2 -8 880 116" aria-hidden="true"><path transform="translate(10 74)" d="M-2 -3C20 -8 33 -38 28 -60C24 -75 10 -73 8 -57C4 -33 9 0 24 0C31 0 36 -4 40 -9" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(63 74)" d="M40 -20A20 20 0 1 1 0 -20A20 20 0 1 1 40 -20M41 -40V0" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(124 74)" d="M0 -40V0M0 -22A18 18 0 0 1 36 -22V0" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(179 74)" d="M40 -20A20 20 0 1 1 0 -20A20 20 0 1 1 40 -20M41 -40V4C41 24 12 28 3 14" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(239 74)" d="M0 -40V-18A18 18 0 0 0 36 -18M37 -40V0" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(295 74)" d="M40 -20A20 20 0 1 1 0 -20A20 20 0 1 1 40 -20M41 -40V0" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(356 74)" d="M40 -20A20 20 0 1 1 0 -20A20 20 0 1 1 40 -20M41 -40V4C41 24 12 28 3 14" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(416 74)" d="M1 -20H40A20 20 0 1 0 34 -6" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(495 0)"><path transform="translate(10 74)" d="M29 -33C24 -42 3 -42 3 -30C3 -18 31 -22 31 -10C31 3 7 3 0 -7" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(60 74)" d="M8 -58V-13A12 12 0 0 0 26 -2M-5 -40H24" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(100 74)" d="M1 -20H40A20 20 0 1 0 34 -6" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(159 74)" d="M0 -40V0M0 -20A19 19 0 0 1 21 -39" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path transform="translate(195 74)" d="M1 -20H40A20 20 0 1 0 34 -6" fill="none" stroke="#e8e6e3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="274" cy="54" r="20" fill="none" stroke="#e8e6e3" stroke-width="12"></circle><circle cx="274" cy="54" r="5.5" fill="#F4511E"></circle><path d="M315 54q11 -20 22 0t22 0t22 0" fill="none" stroke="#F4511E" stroke-width="12" stroke-linecap="round"></path></g></svg></a></div>
+    <ul><li><a href="#features">기능</a></li><li><a href="#pass">이용권</a></li><li><a href="#support">지원</a></li></ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero gut"><div class="w">
+    <div>
+      <p class="by fade-in"><i aria-hidden="true"></i>랭기지 스테레오 · 아뜰리에 오드모로우</p>
+      <h1 class="fade-in">듣고 따라 하는<br>영어 연습<span class="g">.</span></h1>
+      <p class="lead fade-in">하루 2분, 예문을 듣고 따라 말해 보세요.<br>예문과 다르게 인식된 단어를 바로 확인할 수 있습니다.</p>
+      <div class="badge fade-in"><span class="date">App Store 출시 예정</span></div>
+      <ul class="points fade-in"><li>7일 무료</li><li>구독 없음</li><li>광고 없음</li><li>회원가입 없음</li></ul>
+    </div>
+    <div class="stage fade-in">
+      <div class="sb"><span>듣는 속도</span><div role="group" aria-label="듣는 속도"><button type="button" class="bt" data-r=".7" aria-pressed="false">천천히</button><button type="button" class="bt" data-r="1" aria-pressed="true">보통</button><button type="button" class="bt" data-r="1.25" aria-pressed="false">빠르게</button></div></div>
+      <div class="eyes"><svg class="tw" viewBox="0 0 760 380" aria-hidden="true"><rect width="760" height="380" rx="190" fill="#F4511E"/><g class="ey" style="transform-origin:190px 190px"><circle cx="190" cy="190" r="128" fill="#fff"/><circle class="pu" cx="190" cy="190" r="44" fill="#15171B"/></g><g class="ey" style="transform-origin:570px 190px"><circle cx="570" cy="190" r="128" fill="#fff"/><circle class="pu" cx="570" cy="190" r="44" fill="#15171B"/></g></svg></div>
+      <div class="cap2"><button type="button" class="pb" data-a="coffee" aria-label="문장 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.500 5.500v13l11-6.500z"/><path class="z" d="M8 6v12M16 6v12"/></svg></button><div><p class="en">Do you wanna grab <b>coffee?</b></p><p class="ko">커피 한잔할래?</p></div></div>
+    </div>
+  </div></header>
+
+  <section class="gut" id="features"><div class="w">
+    <div class="head2"><div><p class="lab fade-in">주요 기능</p><h2 class="t fade-in">듣기부터 말하기까지</h2></div><p class="lead fade-in">예문의 억양을 살펴보고, 상황에 맞는 대답을 직접 말해 보세요.</p></div>
+    <div class="features">
+      <article class="fc fade-in"><div class="panel"><div class="wave" id="wave" aria-hidden="true"></div><div class="ln"><button type="button" class="pb" data-a="coffee" aria-label="억양 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.500 5.500v13l11-6.500z"/><path class="z" d="M8 6v12M16 6v12"/></svg></button><div><p class="en">Do you wanna grab <b>coffee?</b></p><p class="ko">막대가 길수록 음이 높습니다.</p></div></div></div><h3>억양 그래프</h3><p>막대의 높이로 억양을 보여 줍니다.<br>목소리가 오르내리는 곳을 보세요.</p></article>
+      <article class="fc fade-in"><div class="panel"><svg class="gauge" viewBox="0 0 324 208" aria-hidden="true"><path d="M46.0,117.9L61.4,125.1" stroke="#e8e6e3" stroke-width="2.6"/><path d="M52.9,105.1L61.4,110.3" stroke="#e8e6e3" stroke-width="1.5"/><path d="M61.1,93.2L69.0,99.4" stroke="#e8e6e3" stroke-width="1.5"/><path d="M70.7,82.3L77.8,89.3" stroke="#e8e6e3" stroke-width="1.5"/><path d="M81.4,72.5L87.7,80.3" stroke="#e8e6e3" stroke-width="1.5"/><path d="M93.2,64.0L102.4,78.4" stroke="#e8e6e3" stroke-width="2.6"/><path d="M105.9,57.0L110.3,65.9" stroke="#e8e6e3" stroke-width="1.5"/><path d="M119.3,51.3L122.6,60.8" stroke="#e8e6e3" stroke-width="1.5"/><path d="M133.2,47.3L135.5,57.0" stroke="#e8e6e3" stroke-width="1.5"/><path d="M147.5,44.8L148.6,54.8" stroke="#e8e6e3" stroke-width="1.5"/><path d="M162.0,44.0L162.0,61.0" stroke="#e8e6e3" stroke-width="2.6"/><path d="M176.5,44.8L175.4,54.8" stroke="#e8e6e3" stroke-width="1.5"/><path d="M190.8,47.3L188.5,57.0" stroke="#e8e6e3" stroke-width="1.5"/><path d="M204.7,51.3L201.4,60.8" stroke="#e8e6e3" stroke-width="1.5"/><path d="M218.1,57.0L213.7,65.9" stroke="#e8e6e3" stroke-width="1.5"/><path d="M230.8,64.0L221.6,78.4" stroke="#e8e6e3" stroke-width="2.6"/><path d="M242.6,72.5L236.3,80.3" stroke="#F4511E" stroke-width="1.5"/><path d="M253.3,82.3L246.2,89.3" stroke="#F4511E" stroke-width="1.5"/><path d="M262.9,93.2L255.0,99.4" stroke="#F4511E" stroke-width="1.5"/><path d="M271.1,105.1L262.6,110.3" stroke="#F4511E" stroke-width="1.5"/><path d="M278.0,117.9L262.6,125.1" stroke="#F4511E" stroke-width="2.6"/><path d="M46.0,117.9A128 128 0 0 1 242.6,72.5" fill="none" stroke="#e8e6e3" stroke-width="2.6"/><path d="M240.7,74.9A125 125 0 0 1 275.3,119.2" fill="none" stroke="#F4511E" stroke-width="8"/><text x="30.6" y="115.7" fill="#8a8890" font-size="13">0</text><text x="162.0" y="32" fill="#8a8890" font-size="13">50</text><text x="253.3" y="64.3" fill="#F4511E" font-size="13">80</text><text x="298.9" y="113.2" fill="#F4511E" font-size="13">100</text><text x="162" y="98" font-size="12" letter-spacing=".3" fill="#8a8890">STEREO</text><path id="ndl" d="M162 172V49" stroke="#e8e6e3" stroke-width="3" stroke-linecap="round" style="transform:rotate(64.4deg)"/><circle cx="162" cy="172" r="14" fill="#e8e6e3"/></svg><p class="cen" id="gt" aria-live="polite"></p><div class="bts"><button type="button" class="bt" data-g="1" aria-pressed="true">똑같이 말했을 때</button><button type="button" class="bt" data-g="0" aria-pressed="false">한 단어가 다를 때</button></div></div><h3>단어 일치율</h3><p>예문과 일치한 단어의 비율입니다.<br>발음의 정확도는 평가하지 않습니다.</p></article>
+      <article class="fc fade-in"><div class="panel"><div class="bts" role="group" aria-label="상황"><button type="button" class="bt" data-s="cafe" aria-pressed="true">카페</button><button type="button" class="bt" data-s="clinic" aria-pressed="false">병원</button><button type="button" class="bt" data-s="job" aria-pressed="false">면접</button></div><div class="talk" id="talk" aria-live="polite"></div></div><h3>상황별 대화</h3><p>카페 주문부터 면접까지 연습합니다.<br>한국어 힌트를 보고 영어로 답하세요.</p></article>
+      <article class="fc fade-in"><div class="panel"><svg class="tape" viewBox="0 0 327 206" aria-hidden="true"><clipPath id="tc0"><rect x="66" y="62" width="195" height="66" rx="33"/></clipPath><rect width="327" height="206" rx="18" fill="#20242B"/><rect x="16" y="16" width="295" height="134" rx="8" fill="#fff"/><path d="M16 25v-1a8 8 0 0 1 8-8h279a8 8 0 0 1 8 8v1z" fill="#F4511E"/><text x="30" y="49" fill="#20242B" font-size="16">짧은 말에 대답하기</text><text x="297" y="49" fill="#667085" font-size="14" text-anchor="end">A</text><rect x="99" y="62" width="129" height="66" fill="#20242B"/><g clip-path="url(#tc0)"><g class="roll" data-k="0"><circle data-r class="rd" cx="99" cy="95" r="64.0" fill="#F4511E"/><g class="sp" data-x="99"><circle cx="99" cy="95" r="23" fill="#fff"/><circle cx="99" cy="95" r="7" fill="#20242B"/><g class="nt" fill="#F4511E"><rect x="96.5" y="71" width="5" height="8" rx="2" transform="rotate(0 99 95)"/><rect x="96.5" y="71" width="5" height="8" rx="2" transform="rotate(120 99 95)"/><rect x="96.5" y="71" width="5" height="8" rx="2" transform="rotate(240 99 95)"/></g></g></g><g class="roll" data-k="1"><circle data-r class="rd" cx="228" cy="95" r="34.0" fill="#F4511E"/><g class="sp" data-x="228"><circle cx="228" cy="95" r="23" fill="#fff"/><circle cx="228" cy="95" r="7" fill="#20242B"/><g class="nt" fill="#F4511E"><rect x="225.5" y="71" width="5" height="8" rx="2" transform="rotate(0 228 95)"/><rect x="225.5" y="71" width="5" height="8" rx="2" transform="rotate(120 228 95)"/><rect x="225.5" y="71" width="5" height="8" rx="2" transform="rotate(240 228 95)"/></g></g></g></g><path d="M32 139H295" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/><path class="ln" d="" stroke="#667085" stroke-width="4" stroke-linecap="round"/><path d="M68 206l12-40h167l12 40z" fill="#363B45"/><circle cx="104" cy="186" r="6" fill="#fff"/><circle cx="223" cy="186" r="6" fill="#fff"/></svg><div class="ln" style="justify-content:center;gap:12px"><button type="button" class="pb sm" data-a="water" aria-label="문제 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.500 5.500v13l11-6.500z"/><path class="z" d="M8 6v12M16 6v12"/></svg></button><p class="ko">듣고 알맞은 대답을 고르세요</p></div><div class="bts" id="quiz"><button type="button" class="bt" data-q="0">Yes, I do.</button><button type="button" class="bt" data-q="1">Yes, please.</button><button type="button" class="bt" data-q="2">I like it.</button></div><p class="cen ko" id="qr" aria-live="polite"></p></div><h3>듣기평가</h3><p>듣고 답을 고르거나 단어를 배열하세요.<br>틀린 문제는 다시 들을 수 있습니다.</p></article>
+    </div>
+    <div class="more">
+      <div class="fade-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h4><span class="lt">2</span>분, <span class="lt">5</span>분, <span class="lt">10</span>분</h4><p>연습할 시간을 선택하세요.<br>오늘의 연습이 바로 시작됩니다.</p></div>
+      <div class="fade-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><h4>길게 말하기</h4><p>대본을 따라 말해 보세요.<br>내 목소리도 들어 보세요.</p></div>
+      <div class="fade-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.600-4.500L4 8M4 3v5h5M4 13a8 8 0 0 0 14.600 4.500L20 16M20 21v-5h-5"/></svg><h4>복습 일정</h4><p>틀린 문장은 다음 날 나옵니다.<br>맞힌 문장은 더 뒤에 나옵니다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="gut" id="privacy"><div class="w">
+    <p class="lab fade-in">개인정보 보호</p><h2 class="t fade-in">녹음과 연습 기록의 처리 방식</h2>
+    <p class="lead fade-in" style="margin-top:16px;max-width:560px">개발자는 사용자의 녹음이나 연습 기록을 받지 않습니다.</p>
+    <div class="pv">
+      <div class="fade-in"><h4>연습 기록</h4><p>기록은 아이폰에 저장됩니다.<br>회원가입은 필요하지 않습니다.</p></div>
+      <div class="fade-in"><h4>녹음 삭제</h4><p>비교하는 동안에만 보관합니다.<br>해당 화면을 나가면 삭제합니다.</p></div>
+      <div class="fade-in"><h4><span class="lt">Apple</span> 음성 인식</h4><p>우선 아이폰에서 처리합니다.<br>안 되면 Apple로 보냅니다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="gut" id="pass"><div class="w">
+    <p class="lab fade-in">이용권</p><h2 class="t fade-in">7일 무료 체험과 평생 이용권</h2>
+    <p class="lead fade-in" style="margin-top:16px;max-width:560px">체험이 끝나도 자동으로 결제되지 않습니다.<br>계속 연습하려면 평생 이용권을 한 번만 구매하세요.</p>
+    <div class="plans">
+      <div class="plan fade-in"><h3><span class="lt">7</span>일 체험</h3><p class="sub">무료</p><ul><li>모든 연습</li><li>체험 종료 후에도 지난 기록 열람 가능</li><li>체험 종료 후 새 연습은 이용권 필요</li></ul></div>
+      <div class="plan pro fade-in"><h3>평생 이용권</h3><p class="sub">일회성 구매 · 구독 없음</p><ul><li>모든 연습을 기간 제한 없이</li><li>오늘 연습, 상황 대화, 듣기평가, 길게 말하기</li><li>자동 결제 없음</li></ul><p class="note">한국 판매 가격은 12,900원입니다.<br>구매한 Apple 계정으로 로그인한 아이폰에서 이용권을 복원할 수 있습니다.</p></div>
+    </div>
+    <div class="fade-in" style="text-align:center;margin-top:40px"><div class="badge" style="display:inline-block;margin:0"><span class="date">App Store 출시 예정</span></div></div>
+  </div></section>
+
+  <section class="gut" id="support"><div class="w sup">
+    <div><p class="lab fade-in">지원</p><h2 class="t fade-in">도움이 필요하신가요<span class="g">?</span></h2><p class="lead fade-in" style="margin-top:16px">문의할 때 아이폰 모델과 iOS 버전을 함께 알려 주세요.</p><a class="mailbtn fade-in" href="mailto:atelieroddmorrow@gmail.com?subject=%EB%9E%AD%EA%B8%B0%EC%A7%80%20%EC%8A%A4%ED%85%8C%EB%A0%88%EC%98%A4%20%EB%AC%B8%EC%9D%98">atelieroddmorrow@gmail.com</a></div>
+    <ul class="faq">
+      <li class="fade-in"><h4>마이크 설정</h4><p>아이폰 설정에서 마이크와 음성 인식을 켜세요.<br>키보드로도 연습할 수 있습니다.</p></li>
+      <li class="fade-in"><h4>구매 복원</h4><p>구매한 Apple 계정으로 로그인하세요.<br>설정 › 평생 이용권 › 구매 복원을 누르세요.</p></li>
+      <li class="fade-in"><h4>자주 묻는 질문</h4><p>더 자세한 안내를 확인하세요.<br><a href="support-ko.html" style="text-decoration:underline;text-underline-offset:3px">지원 페이지 보기</a></p></li>
+    </ul>
+  </div></section>
+</main>
+
+<footer class="ft"><div class="in">
+  <div class="fr"><div><div class="nm">language stereo · atelier<span class="g om-g">.</span> oddmorrow</div><div class="tg">하루 2분, 듣고 따라 하는 영어 연습</div></div>
+  <div class="ln"><a href="https://atelieroddmorrow.github.io/">atelier. o.m.</a><a href="privacy-ko.html">개인정보 처리방침</a><a href="terms-ko.html">이용약관</a><a href="support-ko.html">지원</a><a href="mailto:atelieroddmorrow@gmail.com">문의</a></div></div>
+  <p class="cp">© 2026 atelier. oddmorrow. all rights reserved.</p>
+</div></footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .08 });
+  $$('.fade-in').forEach(e => io.observe(e));
+
+  /* 소리: 한 번에 하나만 난다 */
+  const au = new Audio(); let cur = null, rate = 1, onend = null;
+  const stop = () => { au.pause(); cur?.classList.remove('on'); cur = null; $('.tape').classList.remove('on'); $$('#wave i').forEach(i => i.classList.remove('d')); onend = null; };
+  const play = (name, btn, then) => {
+    const same = cur === btn; stop(); if (same) return;
+    cur = btn; btn?.classList.add('on'); onend = then || null;
+    au.src = 'a/' + name + '.mp3'; au.preservesPitch = true; au.playbackRate = btn?.closest('.stage') ? rate : 1;
+    if (name === 'water') $('.tape').classList.add('on');
+    au.play().catch(stop); tick();
+  };
+  au.onended = () => { const f = onend; stop(); f?.(); };
+  $$('.pb').forEach(b => b.addEventListener('click', () => play(b.dataset.a, b)));
+  $$('[data-r]').forEach(b => b.addEventListener('click', () => { rate = +b.dataset.r; $$('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (cur?.closest('.stage')) au.playbackRate = rate; }));
+
+  /* 억양 막대: 끝의 coffee?에서 올라간다 */
+  const H = [34, 30, 40, 38, 34, 42, 36, 44, 40, 48, 44, 42, 58, 54, 60, 52, 66, 74, 70, 84, 92, 98, 110, 118];
+  $('#wave').innerHTML = H.map(h => `<i style="height:${h}px"></i>`).join('');
+  const bars = $$('#wave i');
+  const tick = () => { if (!cur) return; if (cur.closest('.fc')?.querySelector('#wave') && au.duration) { const n = au.currentTime / au.duration * bars.length; bars.forEach((b, i) => b.classList.toggle('d', i < n)); } requestAnimationFrame(tick); };
+
+  /* 눈동자가 손가락과 마우스를 따라본다 */
+  const st = $('.stage .tw'), pu = $$('.pu', st);
+  const look = e => { const r = st.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 220) * 62; pu.forEach(p => p.style.transform = `translate(${x / d * k}px,${y / d * k}px)`); };
+  if (!calm) { addEventListener('pointermove', look, { passive: true }); addEventListener('pointerdown', look, { passive: true }); }
+
+  /* 단어 일치율 */
+  const G = [['That works <b>to</b> me.', 75, 'for가 to로 인식되었습니다'], ['That works for me.', 100, '모든 단어가 일치합니다']];
+  const gauge = i => { const [t, v, m] = G[i]; $('#ndl').style.transform = `rotate(${-65 + v * 1.3}deg)`; $('#gt').innerHTML = `<span class="en">${t}</span><br><span class="ko">${v}% · ${m}</span>`; $$('[data-g]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.g === i)); };
+  $$('[data-g]').forEach(b => b.addEventListener('click', () => gauge(+b.dataset.g))); gauge(1);
+
+  /* 상황 대화 */
+  const T = { cafe: ['Hot or iced?', '따뜻하게요, 차갑게요?', 'Iced, with light ice.', '아이스, 얼음 적게'],
+    clinic: ['Have you been here before?', '전에 오신 적 있으세요?', 'No, this is my first time.', '아니다, 처음이다'],
+    job: ['When could you start?', '언제부터 일할 수 있으세요?', 'I could start in about a month.', '한 달쯤 뒤'] };
+  const talk = k => { const t = T[k]; $('#talk').innerHTML = `<div class="bub">${t[0]}<small>${t[1]}</small></div><div class="bub me">${t[2]}<small>${t[3]}</small></div>`; $$('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === k)); };
+  $$('[data-s]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.s; talk(k); play(k, b, () => play(k + '2', b)); })); talk('cafe');
+
+  /* 듣기평가 */
+  let heard = false; $('[data-a=water]').addEventListener('click', () => heard = true);
+  $$('[data-q]').forEach(b => b.addEventListener('click', () => { const ok = b.dataset.q === '1';
+    if (!heard) { $('#qr').textContent = '먼저 재생 버튼을 눌러 주세요.'; return; }
+    b.classList.add(ok ? 'ok' : 'no'); $('#qr').textContent = ok ? '정답입니다.\n“Would you like some water?”에 알맞은 대답입니다.' : '다시 한번 들어 보세요.'; }));
+}
+</script>
+</body>
+</html>
