@@ -56,6 +56,11 @@ main p,main li{color:var(--text)}main p:not(.eff){margin-top:0}
 .q,main .q{margin:0;padding:0;background:none;border:0;border-radius:0}.q h2,main .q h2{margin:36px 0 12px}
 footer{margin-top:40px;padding-top:0;border:0;font-size:13px}
 @media(max-width:480px){.wrap{padding:48px 20px 64px}footer{font-size:12px;letter-spacing:-.03em}}
+/* 한글은 영어보다 커 보여서 본문 1px, 제목 2px 작게. 12px 아래로는 줄이지 않는다 */
+h1,main h1{font-size:clamp(28px,calc(4vw - 2px),38px)}
+h2,main h2,.q h2,main .q h2{font-size:18px;line-height:1.61}
+main p:not(.up):not(.op):not(.eff),.q p,main li{font-size:15px;line-height:1.92}
+main .eff,main p.eff:not(.up):not(.op){font-size:13px;line-height:1.72}
 </style>
 </head>
 <body>
